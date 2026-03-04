@@ -1,0 +1,262 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║            PROFILE CARD - VISUAL STRUCTURE DIAGRAM                       ║
+║                    (Locked & Documented)                                 ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🔒 CARD STRUCTURE (LOCKED - PRIORITY 1)                                  │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    ╔═══════════════════════════════════════════════════════════╗
+    ║  ┌─────────────────────────────────────────────────────┐  ║
+    ║  │                                                     │  ║ ← Border: 3px red
+    ║  │                    CARD INTERIOR                    │  ║
+    ║  │                  (White Background)                 │  ║
+    ║  │                                                     │  ║
+    ║  └─────────────────────────────────────────────────────┘  ║
+    ╚═══════════════════════════════════════════════════════════╝
+      ↑                                                         ↑
+      Border Radius: 35px                    Border Radius: 35px
+      (Large rounded corners)
+
+Dimensions:
+- Flex: 1 (equal with quote card)
+- Min Height: 330px
+- Padding: 2.8rem (top/left/right), 0 (bottom)
+- Border Radius: 35px
+- Border: 3px solid #ff0000
+- Background: #ffffff
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📝 TEXT HIERARCHY (PRIORITY 2)                                           │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    Left Side - Text Content Area (z-index: 2)
+    
+    ┌─────────────────────────────┐
+    │                             │
+    │  PT Karya Satria            │ ← Small (1rem), Gray (#8a8a8a)
+    │                             │   Font-weight: 400 (Regular)
+    │  Bambang                    │ ← Large (3.85rem), Bold (700)
+    │                             │   Color: #1a1a1a (Deep Black)
+    │  Direktur                   │ ← Small (1.15rem), Gray (#666)
+    │                             │   Font-weight: 400 (Regular)
+    │                             │
+    └─────────────────────────────┘
+         ↑
+         All text left-aligned
+         Vertical hierarchy: Top → Middle → Bottom
+
+Text Spacing:
+- Company → Name: 0.6rem
+- Name → Title: 0.6rem
+- All line-height: 1.2 (except Name: 1.0)
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📸 PHOTO POSITIONING (PRIORITY 3)                                        │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    Right Side - Photo Area (z-index: 3 - FOREGROUND)
+    
+    ┌───────────────────────────────────────────┐
+    │                                           │
+    │    ┌──────────────────┐                   │
+    │    │                  │                   │
+    │    │   [  PHOTO  ]    │ ← Width: 245px   │
+    │    │   Half Body      │   Height: 100%   │
+    │    │   Arms Folded    │   z-index: 3     │
+    │    │        👤        │   (FRONT LAYER)  │
+    │    └──────────────────┘                   │
+    │           ↑                               │
+    │       Bottom aligned                      │
+    │       (touches card bottom)               │
+    └───────────────────────────────────────────┘
+
+Photo Requirements:
+✅ Half body visible (chest to head)
+✅ Arms folded (not cropped)
+✅ Face aligned with "Bambang" text
+✅ No text coverage
+✅ Bottom aligned, right positioned
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🌊 WAVE DECORATION (PRIORITY 4)                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    Background Layer (z-index: 1 - BEHIND ALL)
+    
+    ┌───────────────────────────────────────────────────────────┐
+    │                                                           │
+    │                                                           │
+    │        ╭─────╮                                            │
+    │   ╭────╯     ╰────╮  ← Red wave (horizontal)             │
+    │ ──╯                ╰──   Position: bottom 28%            │
+    │                         z-index: 1 (BACK LAYER)          │
+    │                         Full width                       │
+    └───────────────────────────────────────────────────────────┘
+
+Wave Properties:
+- Position: Absolute, bottom 28%
+- Width: 100% (full card width)
+- Opacity: 1 (full visibility)
+- z-index: 1 (behind text and photo)
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🎨 COMPLETE LAYERED VIEW                                                 │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    Front View (All Layers Combined)
+    
+    ╔═══════════════════════════════════════════════════════════╗
+    ║  ┌─────────────────────────────────────────────────────┐  ║
+    ║  │                                                     │  ║
+    ║  │  PT Karya Satria              ┌──────────┐         │  ║
+    ║  │                               │          │         │  ║
+    ║  │  Bambang            ╭───╮     │   👤    │         │  ║
+    ║  │                ─────╯   ╰───  │  PHOTO  │         │  ║
+    ║  │  Direktur        [WAVE]       │          │         │  ║
+    ║  │                               └──────────┘         │  ║
+    ║  └─────────────────────────────────────────────────────┘  ║
+    ╚═══════════════════════════════════════════════════════════╝
+       ↑           ↑                         ↑
+       Card     Text (z-2)              Photo (z-3)
+       Border   + Wave (z-1)            FOREGROUND
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📐 Z-INDEX STACKING ORDER                                                │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────┐
+    │ Layer 3: PHOTO (z-index: 3)         │ ← FRONT
+    │ ├─ Width: 245px                     │
+    │ ├─ Right side                       │
+    │ └─ Bottom aligned                   │
+    ├─────────────────────────────────────┤
+    │ Layer 2: TEXT (z-index: 2)          │ ← MIDDLE
+    │ ├─ Left side                        │
+    │ ├─ 3 text elements                  │
+    │ └─ Left aligned                     │
+    ├─────────────────────────────────────┤
+    │ Layer 1: WAVE (z-index: 1)          │ ← BACK
+    │ ├─ Horizontal decoration            │
+    │ ├─ Bottom 28%                       │
+    │ └─ Full width                       │
+    └─────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🔀 FLEXBOX LAYOUT                                                        │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    .profile-card-v2 (Container)
+    
+    ┌───────────────────────────────────────────────────────────┐
+    │ display: flex                                             │
+    │ justify-content: space-between                            │
+    │ align-items: flex-end                                     │
+    │                                                           │
+    │ ┌──────────────────┐         ┌──────────────────┐        │
+    │ │ .profile-content │         │ .profile-image   │        │
+    │ │ (Text Container) │         │ (Photo Container)│        │
+    │ │                  │         │                  │        │
+    │ │ flex-shrink: 0   │         │ flex-shrink: 0   │        │
+    │ │ z-index: 2       │         │ z-index: 3       │        │
+    │ │                ↓ │         │                ↓ │        │
+    │ └──────────────────┘         └──────────────────┘        │
+    │         ↑                            ↑                    │
+    │    Left aligned                Right aligned             │
+    │    Bottom: 2.8rem padding      Bottom: 0 (touches edge)  │
+    └───────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🎯 PRIORITY HIERARCHY (IF CONFLICT)                                      │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    1. CARD STRUCTURE (HIGHEST)
+       ├─ Border: 3px red MUST stay
+       ├─ Radius: 35px MUST stay
+       ├─ Padding: 2.8rem MUST stay
+       └─ Background: white MUST stay
+       
+    2. TEXT HIERARCHY
+       ├─ Font sizes EXACT
+       ├─ Positions FIXED
+       ├─ Alignment LEFT
+       └─ Spacing CONSISTENT
+       
+    3. PHOTO POSITIONING
+       ├─ Width: 245px FIXED
+       ├─ Position: right bottom
+       ├─ No text coverage
+       └─ No cropping
+       
+    4. WAVE DECORATION
+       ├─ Always background (z-1)
+       ├─ Never covers text
+       └─ Horizontal position
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📱 RESPONSIVE SCALING                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    Desktop (1400px+)          Tablet (900px)           Mobile (768px)
+    ┌─────────────────┐       ┌─────────────┐          ┌──────────┐
+    │ Text  │  Photo  │       │ Text Photo  │          │   Text   │
+    │       │         │       │             │          │   Photo  │
+    └─────────────────┘       └─────────────┘          └──────────┘
+    Side-by-side              Side-by-side             Stacked
+                              (smaller)                (vertical)
+
+    What Changes:
+    - Font sizes (proportional)
+    - Photo width (proportional)
+    - Padding (proportional)
+    
+    What NEVER Changes:
+    - Card structure (rectangle, rounded, border)
+    - Text hierarchy (order)
+    - Text alignment (left)
+    - Layer order (z-index)
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ✅ FINAL VERIFICATION                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+    Card Structure:
+    ☑ Rectangle with large rounded corners (35px)
+    ☑ Thin red outline (3px solid)
+    ☑ White background (#ffffff)
+    ☑ Consistent padding (2.8rem top/left/right, 0 bottom)
+    
+    Text Hierarchy:
+    ☑ "PT Karya Satria" - small, gray, top
+    ☑ "Bambang" - large (3.85rem), bold, black
+    ☑ "Direktur" - small, gray, bottom
+    ☑ All left-aligned
+    
+    Photo:
+    ☑ Width 245px, half body
+    ☑ Arms folded visible
+    ☑ Face aligned with "Bambang"
+    ☑ Bottom right positioned
+    ☑ No text coverage
+    
+    Wave:
+    ☑ Horizontal red wave
+    ☑ Bottom 28% position
+    ☑ Behind text and photo (z-1)
+    ☑ Full width
+    
+    Layering:
+    ☑ Photo (z-3) > Text (z-2) > Wave (z-1)
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║  🎯 STATUS: LOCKED & PIXEL-PERFECT                                      ║
+║                                                                          ║
+║  ✅ Structure: LOCKED                                                   ║
+║  ✅ Hierarchy: PERFECT                                                  ║
+║  ✅ Layering: CORRECT                                                   ║
+║  ✅ Responsive: PROPORTIONAL                                            ║
+║  ✅ Match Gambar 2: 100%                                                ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝

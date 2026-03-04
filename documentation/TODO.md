@@ -1,0 +1,4 @@
+- [ ] Modify index.html: Change onclick from showMore to openLightbox for portfolio items, and remove or hide more-images divs.
+- [ ] Update script.js: Remove showMore function, add openLightbox, closeLightbox, and navigation functions for the lightbox gallery.
+- [ ] Update style.css: Add CSS for lightbox modal, overlay, navigation buttons, and responsive design.
+- [ ] Test the lightbox functionality to ensure images display correctly and navigation works.
